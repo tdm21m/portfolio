@@ -76,3 +76,13 @@ To add new pages:
 - [Vercel Documentation](https://vercel.com/docs)
 - [GitHub Repository](https://github.com/tdm21m/portfolio)
 - [Live Site](https://tannermoehle.com)
+
+## Password-protected project pages
+
+`middleware.js` (Vercel Routing Middleware) asks for a password before serving the paths listed in its `config.matcher` (currently Mara and Pistachio).
+
+- Set the password in Vercel → Project → Settings → Environment Variables as `PORTFOLIO_PASSWORD` (Production), then redeploy.
+- If the variable is missing, protected pages show "not available" instead of opening.
+- A correct password sets a 30-day cookie. Changing the password signs everyone out.
+- To protect another page, add its paths to `config.matcher`.
+- The repo is public, so the HTML of protected pages is still readable on GitHub. The password only gates the live site.
